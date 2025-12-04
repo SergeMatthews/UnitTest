@@ -96,6 +96,26 @@ namespace CheckSumBadTest
 	};
 }
 
+namespace CheckSumBadContent
+{
+	TEST_CLASS(ExitArrayTest)
+	{
+	public:
+		TEST_METHOD(checkSum)
+		{
+			try
+			{
+				ExtArray<int> v1{ 0, -6, 0, 1, 1, 2, 0, 1 };
+				Assert::AreEqual(v1.checkSum(), 4);
+			}
+			catch (const std::exception& ex)
+			{
+				Assert::AreEqual("Error details", ex.what());
+			}
+		}
+	};
+}
+
 namespace CheckSumBadTestType
 {
 	TEST_CLASS(ExitArrayTest)
